@@ -1,6 +1,8 @@
 # AI 工具导航站
 
-一个免费的 AI 工具导航网站，类似于 zhouz.online
+一个免费的 AI 工具导航网站，类似 zhouz.online。
+
+在线地址：<https://cgxchen123.github.io/ai-navigation/>
 
 ## 功能
 
@@ -13,32 +15,37 @@
 
 ## 工具列表
 
-- ChatGPT、Claude、Gemini、DeepSeek
-- Midjourney、DALL-E、Stable Diffusion
-- Cursor、GitHub Copilot
-- Perplexity、秘塔搜索
-- Suno、ElevenLabs
-- DeepL 翻译
-- 等 40+ 工具
+当前收录 34 个工具，覆盖 8 个分类：
 
-## 免费部署
+- 聊天（chat）：ChatGPT、Claude、Gemini、DeepSeek 等
+- 图像（image）：Midjourney、DALL-E、Stable Diffusion 等
+- 搜索（search）：Perplexity、秘塔搜索 等
+- 编程（coding）：Cursor、GitHub Copilot、agent-qa 等
+- 办公（office）：Notion AI、飞书妙记 等
+- 视频（video）：Runway、Sora 等
+- 音频（audio）：Suno、ElevenLabs 等
+- 翻译（translate）：DeepL 翻译 等
 
-### GitHub Pages（推荐）
-1. 创建 GitHub 仓库
-2. 上传 index.html
-3. Settings → Pages → 选择 main 分支
-4. 获得免费网址
+## 部署
 
-### Netlify
-1. 打开 https://app.netlify.com/drop
-2. 拖拽文件夹上传
-3. 获得免费网址
+站点已通过 GitHub Pages 发布：`main` 分支根目录的 `index.html` 就是线上页面，推送到 `main` 后自动更新。
 
-### Vercel
-1. 连接 GitHub 仓库
-2. 自动部署
-3. 获得免费网址
+本地预览：
+
+- Windows：双击 `启动.bat`（Python 本地服务器）或 `启动服务器.bat`（Node 本地服务器），也可以双击 `打开网站.bat` 直接打开页面。
+- 其他平台：运行 `python server.py` 或 `node server.js`，默认地址 `http://127.0.0.1:3210`。
+
+Cloudflare Worker 部署（可选）：
+
+1. 设置环境变量 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。
+2. 运行 `node deploy.js`。
+
+不要把手动填写的 Token 写进仓库文件；本地的 `.env` 或系统环境变量才是放凭据的地方。
 
 ## 自定义
 
-编辑 index.html 中的 `tools` 数组即可修改工具列表。
+编辑 `index.html` 中的 `tools` 数组即可修改工具列表。提交前可以运行 `python scripts/check_site.py` 做静态检查，CI 也会在推送和拉取请求时自动运行。
+
+## 许可证
+
+[MIT](LICENSE)

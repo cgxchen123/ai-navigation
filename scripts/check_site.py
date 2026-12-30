@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Static checks for the AI navigation site."""
+
+import re
+import sys
+from collections import Counter
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+INDEX = ROOT / "index.html"
+
+REQUIRED_FIELDS = ("name", "desc", "url", "cat", "icon", "color")
+SECRET_PATTERNS = (
+    ("Cloudflare API token", re.compile(r"\b(?:cfoat|cfut)_[A-Za-z0-9_\-.]{10,}")),
+    ("GitHub token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
+    ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
+)
+SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".zip"}
+
+
+def extract_tools(html):
+    match = re.search(r"const tools\s*=\s*\[(.*?)\n\];", html, re.S)
+    if not match:
+        raise SystemExit("FAIL: tools array not found in index.html")
+    tools = []
+    for obj in re.findall(r"\{([^{}]+)\}", match.group(1)):
+        tools.append(dict(re.findall(r"(\w+):'([^']*)'", obj)))
+    return tools
+
+
+def main():
+    html = INDEX.read_text(encoding="utf-8")
+    errors = []
+
+    tabs = set(re.findall(r'data-cat="([^"]+)"', html)) - {"all"}
+    if not tabs:
+        errors.append("no category tabs found in index.html")
+
+    tools = extract_tools(html)
+    if not tools:
+        errors.append("no tools found in tools array")
+
+    names = Counter()
+    cats = Counter()
+    for index, tool in enumerate(tools, 1):
+        label = tool.get("name") or f"tool #{index}"
+        for field in REQUIRED_FIELDS:
+            if not tool.get(field):
+                errors.append(f"{label}: missing field {field}")
+        if tool.get("name"):
+            names[tool["name"]] += 1
+        if tool.get("url") and not re.match(r"^https?://", tool["url"]):
+            errors.append(f"{label}: invalid url {tool['url']}")
+        if tool.get("color") and not re.match(r"^#[0-9a-fA-F]{6}$", tool["color"]):
+            errors.append(f"{label}: invalid color {tool['color']}")
+        if tool.get("cat"):
+            cats[tool["cat"]] += 1
+            if tabs and tool["cat"] not in tabs:
+                errors.append(f"{label}: unknown category {tool['cat']}")
+
+    for name, count in names.items():
+        if count > 1:
+            errors.append(f"duplicate tool name: {name}")
+
+    for cat in sorted(tabs):
+        if cats.get(cat, 0) == 0:
+            errors.append(f"category tab has no tools: {cat}")
+
+    for path in sorted(ROOT.rglob("*")):
+        if ".git" in path.parts or not path.is_file():
+            continue
+        if path.suffix.lower() in SKIP_SUFFIXES:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+        for kind, pattern in SECRET_PATTERNS:
+            if pattern.search(text):
+                errors.append(f"possible {kind} in {path.relative_to(ROOT)}")
+
+    if errors:
+        print("FAIL")
+        for error in errors:
+            print(" -", error)
+        return 1
+
+    print(f"OK: {len(tools)} tools in {len(cats)} categories, {len(tabs)} category tabs")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

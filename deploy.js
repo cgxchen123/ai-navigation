@@ -2,19 +2,22 @@ const https = require('https');
 const fs = require('fs');
 const path = require('path');
 
-const token = 'cfoat_utY_F_51fQ-f_tdqcWka17jiLiR6owfcn00Xkn-oOuE.gMTnuG6VhZ26vo6vLdjYNoGRyD0p_UTVo0VsUSjo8NI';
-const accountId = '7d6a5cae67299410987176d5963dd765';
-const subdomain = 'ai-nav-site';
+const token = process.env.CLOUDFLARE_API_TOKEN;
+const accountId = process.env.CLOUDFLARE_ACCOUNT_ID;
+const subdomain = process.env.CLOUDFLARE_WORKER_NAME || 'ai-nav-site';
+
+if (!token || !accountId) {
+  console.error('Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID environment variable.');
+  console.error('Set both before running: node deploy.js');
+  process.exit(1);
+}
 
 // Read worker code
 const workerPath = path.join(__dirname, 'worker.js');
 const workerCode = fs.readFileSync(workerPath, 'utf8');
 
-// Replace the token in worker code with a placeholder
-const workerBody = workerCode.replace(token, 'PLACEHOLDER_TOKEN');
-
 const payload = JSON.stringify({
-  body: workerBody,
+  body: workerCode,
   compatibility_date: '2024-01-01',
   migrations: [],
   metadata: {
