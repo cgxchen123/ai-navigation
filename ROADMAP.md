@@ -6,12 +6,12 @@
 - 纯静态单页 `index.html`，通过 GitHub Pages 发布；`worker.js` 由 `scripts/build_worker.py` 从 `index.html` 生成，供可选的 Cloudflare Worker 部署。
 - CI（`Check`）运行 `scripts/check_site.py`（工具字段、分类、重复项、密钥模式、worker 同步）与 `scripts/check_worker.mjs`（Node 加载 worker 并核对返回页面）。
 - 通过 issue 模板收集收录建议与失效链接反馈，标签为 `tool-suggestion`、`broken-link`。
+- README 已包含站点首页截图（`docs/preview.png`）。
 
 ## 近期
 
 - 定期检查已收录工具的官网链接可用性：新增定时工作流或本地脚本，检测 4xx/5xx 与异常重定向，发现失效链接后通过 issue 跟踪。
 - 继续按现有 8 个分类补充高质量工具，每个条目需通过 `scripts/check_site.py` 校验并同步 `worker.js`。
-- 在 README 增加页面截图，补充更直观的演示入口。
 
 ## 中期
 

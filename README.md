@@ -4,6 +4,8 @@
 
 在线地址：<https://cgxchen123.github.io/ai-navigation/>
 
+![AI 工具导航站首页预览](docs/preview.png)
+
 ## 功能
 
 - 🔍 搜索 AI 工具
@@ -25,6 +27,18 @@
 - 视频（video）：Runway、Sora 等
 - 音频（audio）：Suno、ElevenLabs 等
 - 翻译（translate）：DeepL 翻译 等
+
+## 目录说明
+
+- `index.html`：站点页面与工具数据（唯一数据源）
+- `worker.js`：由 `scripts/build_worker.py` 从 `index.html` 生成的 Cloudflare Worker 版本，不要手改
+- `scripts/build_worker.py`：根据 `index.html` 重新生成 `worker.js`
+- `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式与 worker 同步
+- `scripts/check_worker.mjs`：用 Node 加载 worker 并核对返回页面
+- `server.py` / `server.js`：本地预览服务器，默认端口 3210
+- `api-monitor.html`：AI API 状态监控页面
+- `deploy.js`：可选的 Cloudflare Worker 部署脚本，从环境变量读取凭据
+- `docs/preview.png`：README 中使用的站点首页截图
 
 ## 部署
 
@@ -50,6 +64,15 @@ Cloudflare Worker 部署（可选）：
 ## 路线图
 
 见 [ROADMAP.md](ROADMAP.md)。
+
+## 贡献
+
+欢迎通过 issue 模板提交工具收录建议或失效链接反馈；提交 pull request 前请运行：
+
+```bash
+python scripts/check_site.py
+node scripts/check_worker.mjs
+```
 
 ## 许可证
 
