@@ -1,0 +1,62 @@
+name: 收录工具建议
+description: 推荐一个尚未收录的 AI 工具
+title: "[收录建议] "
+labels: ["tool-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本站只收录 **AI 工具** 本身（对话、图像、搜索、编程、办公、视频、音频、翻译），不收录导航站、合集或目录类站点。
+  - type: input
+    id: name
+    attributes:
+      label: 工具名称
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: 官网地址
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: 分类
+      options:
+        - 聊天（chat）
+        - 图像（image）
+        - 搜索（search）
+        - 编程（coding）
+        - 办公（office）
+        - 视频（video）
+        - 音频（audio）
+        - 翻译（translate）
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 一句话简介
+      description: 20 字以内，说明这个工具能做什么
+    validations:
+      required: true
+  - type: dropdown
+    id: affiliation
+    attributes:
+      label: 身份披露
+      description: 请说明你与该工具的关系
+      options:
+        - 普通用户
+        - 工具作者 / 团队成员
+        - 其他
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 确认
+      options:
+        - label: 官网可以正常访问，且该条目不是导航站或合集目录
+          required: true
