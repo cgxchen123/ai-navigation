@@ -47,6 +47,10 @@ Cloudflare Worker 部署（可选）：
 
 编辑 `index.html` 中的 `tools` 数组即可修改工具列表，然后运行 `python scripts/build_worker.py` 同步 `worker.js`。提交前可以运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs` 做检查，CI 也会在推送和拉取请求时自动运行。
 
+## 路线图
+
+见 [ROADMAP.md](ROADMAP.md)。
+
 ## 许可证
 
 [MIT](LICENSE)
