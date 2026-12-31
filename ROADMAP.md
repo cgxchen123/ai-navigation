@@ -7,10 +7,11 @@
 - CI（`Check`）运行 `scripts/check_site.py`（工具字段、分类、重复项、密钥模式、worker 同步）与 `scripts/check_worker.mjs`（Node 加载 worker 并核对返回页面）。
 - 通过 issue 模板收集收录建议与失效链接反馈，标签为 `tool-suggestion`、`broken-link`。
 - README 已包含站点首页截图（`docs/preview.png`）。
+- 提供 `scripts/check_links.py` 本地外链巡检脚本（并发检查、HEAD 被拒回退 GET、支持 `--json`），用本地 HTTP 服务做单元测试并接入 CI。
 
 ## 近期
 
-- 定期检查已收录工具的官网链接可用性：新增定时工作流或本地脚本，检测 4xx/5xx 与异常重定向，发现失效链接后通过 issue 跟踪。
+- 定期运行 `python scripts/check_links.py` 检查已收录工具的官网链接可用性，发现失效链接后通过 issue 跟踪；后续可评估手动触发的定时工作流。
 - 继续按现有 8 个分类补充高质量工具，每个条目需通过 `scripts/check_site.py` 校验并同步 `worker.js`。
 
 ## 中期
@@ -31,4 +32,5 @@
 ```bash
 python scripts/check_site.py
 node scripts/check_worker.mjs
+python -m unittest discover -s scripts -p "test_*.py" -v
 ```

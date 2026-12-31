@@ -35,6 +35,8 @@
 - `scripts/build_worker.py`：根据 `index.html` 重新生成 `worker.js`
 - `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式与 worker 同步
 - `scripts/check_worker.mjs`：用 Node 加载 worker 并核对返回页面
+- `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
+- `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
 - `server.py` / `server.js`：本地预览服务器，默认端口 3210
 - `api-monitor.html`：AI API 状态监控页面
 - `deploy.js`：可选的 Cloudflare Worker 部署脚本，从环境变量读取凭据
@@ -61,6 +63,18 @@ Cloudflare Worker 部署（可选）：
 
 编辑 `index.html` 中的 `tools` 数组即可修改工具列表，然后运行 `python scripts/build_worker.py` 同步 `worker.js`。提交前可以运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs` 做检查，CI 也会在推送和拉取请求时自动运行。
 
+## 外链巡检
+
+`scripts/check_links.py` 读取 `index.html` 中的工具列表，并发检查每个官网链接是否可访问（HEAD 被拒时回退 GET，跟随重定向，默认超时 10 秒）：
+
+```bash
+python scripts/check_links.py
+python scripts/check_links.py --timeout 8 --workers 8 --only-broken
+python scripts/check_links.py --json
+```
+
+全部可访问返回 0，存在 4xx/5xx 或网络错误返回 1。该脚本需要访问外网，只在本地手动运行，不放入推送触发的 CI（避免外站波动造成误报）。
+
 ## 路线图
 
 见 [ROADMAP.md](ROADMAP.md)。
@@ -72,6 +86,7 @@ Cloudflare Worker 部署（可选）：
 ```bash
 python scripts/check_site.py
 node scripts/check_worker.mjs
+python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
 ## 许可证

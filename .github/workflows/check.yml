@@ -24,3 +24,5 @@ jobs:
         run: python scripts/check_site.py
       - name: Validate Cloudflare worker
         run: node scripts/check_worker.mjs
+      - name: Test link checker
+        run: python -m unittest discover -s scripts -p "test_*.py" -v
