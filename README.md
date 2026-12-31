@@ -37,14 +37,15 @@
 
 Cloudflare Worker 部署（可选）：
 
-1. 设置环境变量 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。
-2. 运行 `node deploy.js`。
+1. 运行 `python scripts/build_worker.py`，从 `index.html` 重新生成 `worker.js`。
+2. 设置环境变量 `CLOUDFLARE_API_TOKEN` 和 `CLOUDFLARE_ACCOUNT_ID`。
+3. 运行 `node deploy.js`。
 
-不要把手动填写的 Token 写进仓库文件；本地的 `.env` 或系统环境变量才是放凭据的地方。
+`worker.js` 由脚本生成，不要手动编辑；`python scripts/check_site.py` 会检查它是否与 `index.html` 同步。不要把手动填写的 Token 写进仓库文件；本地的 `.env` 或系统环境变量才是放凭据的地方。
 
 ## 自定义
 
-编辑 `index.html` 中的 `tools` 数组即可修改工具列表。提交前可以运行 `python scripts/check_site.py` 做静态检查，CI 也会在推送和拉取请求时自动运行。
+编辑 `index.html` 中的 `tools` 数组即可修改工具列表，然后运行 `python scripts/build_worker.py` 同步 `worker.js`。提交前可以运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs` 做检查，CI 也会在推送和拉取请求时自动运行。
 
 ## 许可证
 

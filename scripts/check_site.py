@@ -6,8 +6,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+from build_worker import render_worker
+
 ROOT = Path(__file__).resolve().parent.parent
 INDEX = ROOT / "index.html"
+WORKER = ROOT / "worker.js"
 
 REQUIRED_FIELDS = ("name", "desc", "url", "cat", "icon", "color")
 SECRET_PATTERNS = (
@@ -65,6 +68,11 @@ def main():
     for cat in sorted(tabs):
         if cats.get(cat, 0) == 0:
             errors.append(f"category tab has no tools: {cat}")
+
+    if not WORKER.is_file():
+        errors.append("worker.js is missing; run python scripts/build_worker.py")
+    elif WORKER.read_text(encoding="utf-8") != render_worker(html):
+        errors.append("worker.js is out of sync with index.html; run python scripts/build_worker.py")
 
     for path in sorted(ROOT.rglob("*")):
         if ".git" in path.parts or not path.is_file():
