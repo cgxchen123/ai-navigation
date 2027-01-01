@@ -98,6 +98,43 @@ class ReadmeCountTests(unittest.TestCase):
         self.assertIn("missing tool count line", errors[0])
 
 
+class AssetTests(unittest.TestCase):
+    def make_root(self, tmp, monitor="<p>静态演示页面：服务状态与可用率为示例数据，数字每次刷新随机生成，并非实时监控</p>", preview=True):
+        root = Path(tmp)
+        (root / "docs").mkdir(parents=True, exist_ok=True)
+        (root / "api-monitor.html").write_text(monitor, encoding="utf-8")
+        if preview:
+            (root / "docs/preview.png").write_bytes(b"png")
+        return root
+
+    def test_assets_and_readme_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            readme = "![preview](docs/preview.png)\n打开 api-monitor.html 查看演示\n"
+            self.assertEqual(check_site.check_assets(root, readme), [])
+
+    def test_missing_monitor_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp)
+            (root / "api-monitor.html").unlink()
+            errors = check_site.check_assets(root, "api-monitor.html docs/preview.png")
+            self.assertIn("api-monitor.html: missing", errors)
+
+    def test_missing_disclaimer_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp, monitor="<p>AI API 状态监控</p>")
+            errors = check_site.check_assets(root, "api-monitor.html docs/preview.png")
+            self.assertTrue(any("sample-data disclaimer" in error for error in errors))
+
+    def test_missing_preview_and_readme_mentions_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp, preview=False)
+            errors = check_site.check_assets(root, "")
+            self.assertIn("docs/preview.png: missing", errors)
+            self.assertIn("README.md: api-monitor.html not mentioned", errors)
+            self.assertIn("README.md: docs/preview.png not referenced", errors)
+
+
 class ScanSecretsTests(unittest.TestCase):
     def test_detects_github_token(self):
         with tempfile.TemporaryDirectory() as tmp:

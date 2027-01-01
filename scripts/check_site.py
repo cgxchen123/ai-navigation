@@ -77,6 +77,25 @@ def check_readme_counts(readme, tools, tabs):
     return errors
 
 
+def check_assets(root, readme):
+    errors = []
+    monitor = root / "api-monitor.html"
+    preview = root / "docs/preview.png"
+    if not monitor.is_file():
+        errors.append("api-monitor.html: missing")
+    else:
+        text = monitor.read_text(encoding="utf-8")
+        if "示例数据" not in text or "非实时监控" not in text:
+            errors.append("api-monitor.html: missing sample-data disclaimer (示例数据 / 非实时监控)")
+    if not preview.is_file():
+        errors.append("docs/preview.png: missing")
+    if "api-monitor.html" not in readme:
+        errors.append("README.md: api-monitor.html not mentioned")
+    if "docs/preview.png" not in readme:
+        errors.append("README.md: docs/preview.png not referenced")
+    return errors
+
+
 def scan_secrets(root):
     errors = []
     for path in sorted(root.rglob("*")):
@@ -109,6 +128,7 @@ def main():
     errors.extend(validate_tools(tools, tabs))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     errors.extend(check_readme_counts(readme, tools, tabs))
+    errors.extend(check_assets(ROOT, readme))
 
     if not WORKER.is_file():
         errors.append("worker.js is missing; run python scripts/build_worker.py")
