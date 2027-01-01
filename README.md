@@ -114,6 +114,10 @@ node scripts/check_worker.mjs
 python -m unittest discover -s scripts -p "test_*.py" -v
 ```
 
+## 安全
+
+发现安全问题请按 [SECURITY.md](SECURITY.md) 私下报告，不要在公开 issue 中粘贴密钥或 Token。
+
 ## 许可证
 
 [MIT](LICENSE)

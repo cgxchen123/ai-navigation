@@ -3,3 +3,6 @@ contact_links:
   - name: 在线站点
     url: https://cgxchen123.github.io/ai-navigation/
     about: 直接访问 AI 工具导航站
+  - name: 安全说明
+    url: https://github.com/cgxchen123/ai-navigation/blob/main/SECURITY.md
+    about: 漏洞与敏感信息报告方式
