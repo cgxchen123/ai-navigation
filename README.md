@@ -18,12 +18,12 @@
 
 ## 工具列表
 
-当前收录 34 个工具，覆盖 8 个分类：
+当前收录 35 个工具，覆盖 8 个分类：
 
 - 聊天（chat）：ChatGPT、Claude、Gemini、DeepSeek 等
 - 图像（image）：Midjourney、DALL-E、Stable Diffusion 等
 - 搜索（search）：Perplexity、秘塔搜索 等
-- 编程（coding）：Cursor、GitHub Copilot、agent-qa 等
+- 编程（coding）：Cursor、GitHub Copilot、agent-qa、AgentsChat 等
 - 办公（office）：Notion AI、飞书妙记 等
 - 视频（video）：Runway、Sora 等
 - 音频（audio）：Suno、ElevenLabs 等
