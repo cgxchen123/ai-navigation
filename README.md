@@ -105,7 +105,7 @@ python scripts/check_links.py --json
 
 ## 贡献
 
-欢迎通过 issue 模板提交工具收录建议或失效链接反馈；提交 pull request 前请运行：
+欢迎通过 issue 模板提交工具收录建议或失效链接反馈，详细约定见 [CONTRIBUTING.md](CONTRIBUTING.md)；提交 pull request 前请运行：
 
 ```bash
 python scripts/check_site.py
