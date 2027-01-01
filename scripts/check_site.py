@@ -61,6 +61,12 @@ def validate_tools(tools, tabs):
 
 
 TAB_LABEL_RE = re.compile(r'data-cat="([^"]+)"[^>]*>([^<]+)<')
+
+
+def check_home_links(html):
+    if 'href="api-monitor.html"' not in html:
+        return ["index.html: missing link to api-monitor.html"]
+    return []
 TAB_COUNT_RE = re.compile(r" \((\d+)\)$")
 
 
@@ -157,6 +163,7 @@ def main():
 
     errors.extend(validate_tools(tools, tabs))
     errors.extend(check_tab_counts(html, tools))
+    errors.extend(check_home_links(html))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     errors.extend(check_readme_counts(readme, tools, tabs))
     errors.extend(check_assets(ROOT, readme))

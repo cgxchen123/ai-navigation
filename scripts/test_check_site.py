@@ -141,6 +141,17 @@ class ReadmeCountTests(unittest.TestCase):
         self.assertIn("missing tool count line", errors[0])
 
 
+class HomeLinkTests(unittest.TestCase):
+    def test_monitor_link_passes(self):
+        self.assertEqual(check_site.check_home_links('<a href="api-monitor.html">监控</a>'), [])
+
+    def test_missing_monitor_link_reported(self):
+        self.assertEqual(
+            check_site.check_home_links("<p>AI 工具导航站</p>"),
+            ["index.html: missing link to api-monitor.html"],
+        )
+
+
 class AssetTests(unittest.TestCase):
     def make_root(self, tmp, monitor='<p>静态演示页面：服务状态与可用率为示例数据，数字每次刷新随机生成，并非实时监控</p><a href="index.html">返回</a>', preview=True):
         root = Path(tmp)
