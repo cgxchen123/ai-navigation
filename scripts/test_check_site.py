@@ -71,6 +71,33 @@ class ValidateToolsTests(unittest.TestCase):
         self.assertIn("category tab has no tools: image", errors)
 
 
+class ReadmeCountTests(unittest.TestCase):
+    def test_matching_counts_pass(self):
+        readme = "当前收录 2 个工具，覆盖 2 个分类：\n"
+        tools = [make_tool(name="A"), make_tool(name="B", cat="image")]
+        self.assertEqual(check_site.check_readme_counts(readme, tools, {"chat", "image"}), [])
+
+    def test_tool_count_mismatch_reported(self):
+        readme = "当前收录 5 个工具，覆盖 1 个分类：\n"
+        tools = [make_tool(name="A")]
+        errors = check_site.check_readme_counts(readme, tools, {"chat"})
+        self.assertEqual(errors, ["README.md: tool count 5 does not match 1 tools in index.html"])
+
+    def test_category_count_mismatch_reported(self):
+        readme = "当前收录 1 个工具，覆盖 3 个分类：\n"
+        tools = [make_tool(name="A")]
+        errors = check_site.check_readme_counts(readme, tools, {"chat"})
+        self.assertEqual(
+            errors,
+            ["README.md: category count 3 does not match 1 categories / 1 category tabs"],
+        )
+
+    def test_missing_line_reported(self):
+        errors = check_site.check_readme_counts("# no counts\n", [make_tool(name="A")], {"chat"})
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing tool count line", errors[0])
+
+
 class ScanSecretsTests(unittest.TestCase):
     def test_detects_github_token(self):
         with tempfile.TemporaryDirectory() as tmp:

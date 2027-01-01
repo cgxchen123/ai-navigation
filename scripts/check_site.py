@@ -19,6 +19,7 @@ SECRET_PATTERNS = (
     ("private key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
 )
 SKIP_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".zip"}
+README_COUNT_RE = re.compile(r"当前收录 (\d+) 个工具，覆盖 (\d+) 个分类")
 
 
 def extract_tools(html):
@@ -59,6 +60,23 @@ def validate_tools(tools, tabs):
     return errors
 
 
+def check_readme_counts(readme, tools, tabs):
+    match = README_COUNT_RE.search(readme)
+    if not match:
+        return ["README.md: missing tool count line (当前收录 N 个工具，覆盖 M 个分类)"]
+    errors = []
+    tool_count, category_count = int(match.group(1)), int(match.group(2))
+    actual_categories = {tool.get("cat") for tool in tools if tool.get("cat")}
+    if tool_count != len(tools):
+        errors.append(f"README.md: tool count {tool_count} does not match {len(tools)} tools in index.html")
+    if category_count != len(actual_categories) or (tabs and category_count != len(tabs)):
+        errors.append(
+            f"README.md: category count {category_count} does not match "
+            f"{len(actual_categories)} categories / {len(tabs)} category tabs"
+        )
+    return errors
+
+
 def scan_secrets(root):
     errors = []
     for path in sorted(root.rglob("*")):
@@ -89,6 +107,8 @@ def main():
         errors.append("no tools found in tools array")
 
     errors.extend(validate_tools(tools, tabs))
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    errors.extend(check_readme_counts(readme, tools, tabs))
 
     if not WORKER.is_file():
         errors.append("worker.js is missing; run python scripts/build_worker.py")

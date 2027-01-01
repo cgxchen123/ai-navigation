@@ -61,7 +61,7 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 - `index.html`：站点页面与工具数据（唯一数据源）
 - `worker.js`：由 `scripts/build_worker.py` 从 `index.html` 生成的 Cloudflare Worker 版本，不要手改
 - `scripts/build_worker.py`：根据 `index.html` 重新生成 `worker.js`
-- `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式与 worker 同步
+- `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式、worker 同步与 README 的「当前收录 N 个工具，覆盖 M 个分类」数量一致
 - `scripts/check_worker.mjs`：用 Node 加载 worker 并核对返回页面
 - `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
 - `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
