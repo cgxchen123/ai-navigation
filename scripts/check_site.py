@@ -111,6 +111,38 @@ def check_readme_counts(readme, tools, tabs):
     return errors
 
 
+README_TOOL_LINE_RE = re.compile(r"^- (.+?)（([a-z0-9-]+)）：(.+?)(?: 等)?$", re.M)
+
+
+def check_readme_tools(readme, tools, tabs):
+    lines = README_TOOL_LINE_RE.findall(readme)
+    if not lines:
+        return ["README.md: missing tool list overview lines"]
+    names_by_cat = {}
+    for tool in tools:
+        if tool.get("cat"):
+            names_by_cat.setdefault(tool["cat"], set()).add(tool.get("name"))
+    errors = []
+    listed_cats = []
+    for _, cat, samples in lines:
+        listed_cats.append(cat)
+        if tabs and cat not in tabs:
+            errors.append(f"README.md: unknown category {cat} in tool list")
+            continue
+        names = [item.strip() for item in samples.split("、") if item.strip()]
+        if not names:
+            errors.append(f"README.md: no sample tools listed for category {cat}")
+        for name in names:
+            if name not in names_by_cat.get(cat, set()):
+                errors.append(f"README.md: sample tool {name} not found in category {cat}")
+    if len(set(listed_cats)) != len(listed_cats):
+        errors.append("README.md: duplicate category in tool list")
+    for cat in sorted(tabs or set(names_by_cat)):
+        if cat not in listed_cats:
+            errors.append(f"README.md: tool list missing category {cat}")
+    return errors
+
+
 def check_assets(root, readme):
     errors = []
     monitor = root / "api-monitor.html"
@@ -166,6 +198,7 @@ def main():
     errors.extend(check_home_links(html))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     errors.extend(check_readme_counts(readme, tools, tabs))
+    errors.extend(check_readme_tools(readme, tools, tabs))
     errors.extend(check_assets(ROOT, readme))
 
     if not WORKER.is_file():

@@ -27,7 +27,7 @@
 - 办公（office）：Notion AI、飞书妙记 等
 - 视频（video）：Runway、Sora 等
 - 音频（audio）：Suno、ElevenLabs 等
-- 翻译（translate）：DeepL 翻译 等
+- 翻译（translate）：DeepL 等
 
 ## 快速开始
 
@@ -61,11 +61,11 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 - `index.html`：站点页面与工具数据（唯一数据源）
 - `worker.js`：由 `scripts/build_worker.py` 从 `index.html` 生成的 Cloudflare Worker 版本，不要手改
 - `scripts/build_worker.py`：根据 `index.html` 重新生成 `worker.js`
-- `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量与 `tools` 一致、README 的「当前收录 N 个工具，覆盖 M 个分类」数量一致，以及 `api-monitor.html` / `docs/preview.png` 存在、README 提及、`api-monitor.html` 的示例数据声明与返回 `index.html` 链接、首页到 `api-monitor.html` 的入口链接
+- `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量与 `tools` 一致、README 的「当前收录 N 个工具，覆盖 M 个分类」数量一致、README 工具列表概览的分类与示例工具名与 `tools` 一致，以及 `api-monitor.html` / `docs/preview.png` 存在、README 提及、`api-monitor.html` 的示例数据声明与返回 `index.html` 链接、首页到 `api-monitor.html` 的入口链接
 - `scripts/check_worker.mjs`：用 Node 加载 worker 并核对返回页面
 - `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
 - `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
-- `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类校验、标签数量、README 数量、资产检查（含首页与监控页双向链接）与密钥扫描
+- `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类校验、标签数量、README 数量与工具列表概览、资产检查（含首页与监控页双向链接）与密钥扫描
 - `server.py` / `server.js`：本地预览服务器，默认端口 3210
 - `api-monitor.html`：AI API 状态监控演示页面（示例数据）
 - `deploy.js`：可选的 Cloudflare Worker 部署脚本，从环境变量读取凭据

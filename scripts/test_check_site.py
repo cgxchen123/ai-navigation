@@ -141,6 +141,40 @@ class ReadmeCountTests(unittest.TestCase):
         self.assertIn("missing tool count line", errors[0])
 
 
+class ReadmeToolListTests(unittest.TestCase):
+    def make_readme(self, lines):
+        return "# demo\n\n## 工具列表\n\n" + "\n".join(lines) + "\n"
+
+    def test_matching_tool_list_passes(self):
+        readme = self.make_readme([
+            "- 聊天（chat）：A、B 等",
+            "- 图像（image）：C 等",
+        ])
+        tools = [make_tool(name="A"), make_tool(name="B"), make_tool(name="C", cat="image")]
+        self.assertEqual(check_site.check_readme_tools(readme, tools, {"chat", "image"}), [])
+
+    def test_unknown_sample_tool_reported(self):
+        readme = self.make_readme(["- 聊天（chat）：A、Z 等"])
+        tools = [make_tool(name="A")]
+        self.assertEqual(
+            check_site.check_readme_tools(readme, tools, {"chat"}),
+            ["README.md: sample tool Z not found in category chat"],
+        )
+
+    def test_missing_and_unknown_category_reported(self):
+        readme = self.make_readme(["- 未知（other）：A 等"])
+        tools = [make_tool(name="A")]
+        errors = check_site.check_readme_tools(readme, tools, {"chat"})
+        self.assertIn("README.md: unknown category other in tool list", errors)
+        self.assertIn("README.md: tool list missing category chat", errors)
+
+    def test_missing_tool_list_reported(self):
+        self.assertEqual(
+            check_site.check_readme_tools("# demo\n", [make_tool(name="A")], {"chat"}),
+            ["README.md: missing tool list overview lines"],
+        )
+
+
 class HomeLinkTests(unittest.TestCase):
     def test_monitor_link_passes(self):
         self.assertEqual(check_site.check_home_links('<a href="api-monitor.html">监控</a>'), [])
