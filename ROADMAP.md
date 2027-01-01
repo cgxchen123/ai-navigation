@@ -13,6 +13,7 @@
 - 首页页脚提供进入 `api-monitor.html` 的链接，监控页页脚提供返回首页链接，`scripts/check_site.py` 校验双向链接存在。
 - README 工具列表概览的分类与示例工具名纳入检查：修正 `DeepL 翻译` 为 `DeepL`，`scripts/check_site.py` 新增 `check_readme_tools`，`scripts/test_check_site.py` 新增 `ReadmeToolListTests` 4 项（34 → 38）。
 - `index.html` 与 `api-monitor.html` 内联脚本语法纳入检查：`scripts/check_site.py` 新增 `check_inline_scripts`（调用本机 `node --check`，无 node 时跳过），`scripts/test_check_site.py` 新增 `InlineScriptTests` 3 项（38 → 41）。
+- 修复 `server.js` 路径穿越：请求路径先 URL 解码再 `path.resolve` 并校验仍在仓库根目录内，越界返回 403；`NO_OPEN=1` 时启动不打开浏览器；新增 `scripts/test_server_js.py` 2 项（首页/监控页可访问、`/../README.md` 被拒绝），测试 41 → 43。
 
 ## 近期
 

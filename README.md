@@ -66,6 +66,7 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 - `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
 - `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
 - `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类校验、标签数量、README 数量与工具列表概览、资产检查（含首页与监控页双向链接）、内联脚本语法与密钥扫描
+- `scripts/test_server_js.py`：启动本地 `server.js` 验证首页/监控页可访问与路径穿越被拒绝
 - `server.py` / `server.js`：本地预览服务器，默认端口 3210
 - `api-monitor.html`：AI API 状态监控演示页面（示例数据）
 - `deploy.js`：可选的 Cloudflare Worker 部署脚本，从环境变量读取凭据

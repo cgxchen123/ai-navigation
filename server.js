@@ -14,7 +14,21 @@ const MIME = {
 };
 
 const server = http.createServer((req, res) => {
-  let filePath = path.join(ROOT, req.url === '/' ? 'index.html' : req.url);
+  let requestPath;
+  try {
+    requestPath = decodeURIComponent(req.url.split('?')[0]);
+  } catch (e) {
+    res.writeHead(400);
+    res.end('Bad Request');
+    return;
+  }
+  const relative = requestPath === '/' ? 'index.html' : requestPath.replace(/^\/+/, '');
+  const filePath = path.resolve(ROOT, relative);
+  if (filePath !== ROOT && !filePath.startsWith(ROOT + path.sep)) {
+    res.writeHead(403);
+    res.end('Forbidden');
+    return;
+  }
   const ext = path.extname(filePath);
   const contentType = MIME[ext] || 'application/octet-stream';
 
@@ -30,8 +44,10 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, '127.0.0.1', () => {
-  try {
-    execSync(`start http://127.0.0.1:${PORT}`, { shell: true, detached: true });
-  } catch(e) {}
+  if (!process.env.NO_OPEN) {
+    try {
+      execSync(`start http://127.0.0.1:${PORT}`, { shell: true, detached: true });
+    } catch(e) {}
+  }
   console.log(`AI导航站已启动: http://127.0.0.1:${PORT}`);
 });
