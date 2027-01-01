@@ -108,7 +108,7 @@ canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;po
 
   <div class="search-box">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="搜索 AI 工具...">
+    <input type="text" id="searchInput" placeholder="搜索 AI 工具...（按 / 聚焦）">
     <span class="search-count" id="searchCount"></span>
   </div>
 
@@ -349,9 +349,26 @@ function catLabel(c) {
   return map[c] || c;
 }
 
-document.getElementById('searchInput').addEventListener('input', e => {
+const searchInput = document.getElementById('searchInput');
+searchInput.addEventListener('input', e => {
   searchQuery = e.target.value.trim();
   renderCards();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+    if (searchInput.value) {
+      searchInput.value = '';
+      searchQuery = '';
+      renderCards();
+    } else {
+      searchInput.blur();
+    }
+  }
 });
 
 document.getElementById('filterTabs').addEventListener('click', e => {
