@@ -128,6 +128,30 @@ def check_readme_counts(readme, tools, tabs):
     return errors
 
 
+ROADMAP_COUNT_RE = re.compile(r"(\d+) 个 AI 工具，覆盖 (\d+) 个分类")
+ROADMAP_ALL_RE = re.compile(r"「全部 \((\d+)\)」")
+
+
+def check_roadmap_counts(roadmap, tools, tabs):
+    match = ROADMAP_COUNT_RE.search(roadmap)
+    if not match:
+        return ["ROADMAP.md: missing tool count line (N 个 AI 工具，覆盖 M 个分类)"]
+    errors = []
+    tool_count, category_count = int(match.group(1)), int(match.group(2))
+    actual_categories = {tool.get("cat") for tool in tools if tool.get("cat")}
+    if tool_count != len(tools):
+        errors.append(f"ROADMAP.md: tool count {tool_count} does not match {len(tools)} tools in index.html")
+    if category_count != len(actual_categories) or (tabs and category_count != len(tabs)):
+        errors.append(
+            f"ROADMAP.md: category count {category_count} does not match "
+            f"{len(actual_categories)} categories / {len(tabs)} category tabs"
+        )
+    for raw in ROADMAP_ALL_RE.findall(roadmap):
+        if int(raw) != len(tools):
+            errors.append(f"ROADMAP.md: all tab count {raw} does not match {len(tools)} tools in index.html")
+    return errors
+
+
 README_TOOL_LINE_RE = re.compile(r"^- (.+?)（([a-z0-9-]+)）：(.+?)(?: 等)?$", re.M)
 
 
@@ -244,6 +268,8 @@ def main():
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     errors.extend(check_readme_counts(readme, tools, tabs))
     errors.extend(check_readme_tools(readme, tools, tabs))
+    roadmap = (ROOT / "ROADMAP.md").read_text(encoding="utf-8")
+    errors.extend(check_roadmap_counts(roadmap, tools, tabs))
     errors.extend(check_assets(ROOT, readme))
     errors.extend(check_inline_scripts(ROOT))
 

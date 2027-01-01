@@ -61,11 +61,11 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 - `index.html`：站点页面与工具数据（唯一数据源）
 - `worker.js`：由 `scripts/build_worker.py` 从 `index.html` 生成的 Cloudflare Worker 版本，不要手改
 - `scripts/build_worker.py`：根据 `index.html` 重新生成 `worker.js`
-- `scripts/check_site.py`：校验工具字段、分类、重复项、中文工具别名（`alias` 必填、小写字母或空格分隔、不重复）、密钥模式、worker 同步、分类标签数量与 `tools` 一致、README 的「当前收录 N 个工具，覆盖 M 个分类」数量一致、README 工具列表概览的分类与示例工具名与 `tools` 一致，以及 `api-monitor.html` / `docs/preview.png` 存在、README 提及、`api-monitor.html` 的示例数据声明与返回 `index.html` 链接、首页到 `api-monitor.html` 的入口链接、`index.html` 与 `api-monitor.html` 内联脚本语法（调用本机 `node --check`，无 node 时跳过）
+- `scripts/check_site.py`：校验工具字段、分类、重复项、中文工具别名（`alias` 必填、小写字母或空格分隔、不重复）、密钥模式、worker 同步、分类标签数量与 `tools` 一致、README 的「当前收录 N 个工具，覆盖 M 个分类」与 ROADMAP 的「N 个 AI 工具，覆盖 M 个分类」「全部 (N)」数量一致、README 工具列表概览的分类与示例工具名与 `tools` 一致，以及 `api-monitor.html` / `docs/preview.png` 存在、README 提及、`api-monitor.html` 的示例数据声明与返回 `index.html` 链接、首页到 `api-monitor.html` 的入口链接、`index.html` 与 `api-monitor.html` 内联脚本语法（调用本机 `node --check`，无 node 时跳过）
 - `scripts/check_worker.mjs`：用 Node 加载 worker 并核对返回页面
 - `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
 - `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
-- `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类与别名校验、标签数量、README 数量与工具列表概览、资产检查（含首页与监控页双向链接）、内联脚本语法与密钥扫描
+- `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类与别名校验、标签数量、README 与 ROADMAP 数量、工具列表概览、资产检查（含首页与监控页双向链接）、内联脚本语法与密钥扫描
 - `scripts/test_search_js.py`：提取 `index.html` 的 `tools`、`catLabel` 与 `toolMatchesQuery`，用 Node 执行验证多关键词与拼音首字母别名匹配
 - `scripts/test_server_js.py`：启动本地 `server.js` 验证首页/监控页可访问与路径穿越被拒绝
 - `server.py` / `server.js`：本地预览服务器，默认端口 3210

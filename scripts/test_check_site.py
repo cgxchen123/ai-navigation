@@ -168,6 +168,39 @@ class ReadmeCountTests(unittest.TestCase):
         self.assertIn("missing tool count line", errors[0])
 
 
+class RoadmapCountTests(unittest.TestCase):
+    def test_matching_counts_pass(self):
+        roadmap = "- 2 个 AI 工具，覆盖 2 个分类（chat、image）。\n- 如「全部 (2)」「聊天 (1)」。\n"
+        tools = [make_tool(name="A"), make_tool(name="B", cat="image")]
+        self.assertEqual(check_site.check_roadmap_counts(roadmap, tools, {"chat", "image"}), [])
+
+    def test_tool_count_mismatch_reported(self):
+        roadmap = "- 5 个 AI 工具，覆盖 1 个分类（chat）。\n"
+        tools = [make_tool(name="A")]
+        errors = check_site.check_roadmap_counts(roadmap, tools, {"chat"})
+        self.assertEqual(errors, ["ROADMAP.md: tool count 5 does not match 1 tools in index.html"])
+
+    def test_category_count_mismatch_reported(self):
+        roadmap = "- 1 个 AI 工具，覆盖 3 个分类（chat）。\n"
+        tools = [make_tool(name="A")]
+        errors = check_site.check_roadmap_counts(roadmap, tools, {"chat"})
+        self.assertEqual(
+            errors,
+            ["ROADMAP.md: category count 3 does not match 1 categories / 1 category tabs"],
+        )
+
+    def test_all_tab_count_mismatch_reported(self):
+        roadmap = "- 1 个 AI 工具，覆盖 1 个分类（chat）。\n- 分类标签显示各类工具数量（如「全部 (34)」「聊天 (1)」）。\n"
+        tools = [make_tool(name="A")]
+        errors = check_site.check_roadmap_counts(roadmap, tools, {"chat"})
+        self.assertEqual(errors, ["ROADMAP.md: all tab count 34 does not match 1 tools in index.html"])
+
+    def test_missing_line_reported(self):
+        errors = check_site.check_roadmap_counts("# no counts\n", [make_tool(name="A")], {"chat"})
+        self.assertEqual(len(errors), 1)
+        self.assertIn("missing tool count line", errors[0])
+
+
 class ReadmeToolListTests(unittest.TestCase):
     def make_readme(self, lines):
         return "# demo\n\n## 工具列表\n\n" + "\n".join(lines) + "\n"

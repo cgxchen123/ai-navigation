@@ -2,19 +2,20 @@
 
 ## 当前状态
 
-- 34 个 AI 工具，覆盖 8 个分类（chat、image、search、coding、office、video、audio、translate）。
+- 35 个 AI 工具，覆盖 8 个分类（chat、image、search、coding、office、video、audio、translate）。
 - 纯静态单页 `index.html`，通过 GitHub Pages 发布；`worker.js` 由 `scripts/build_worker.py` 从 `index.html` 生成，供可选的 Cloudflare Worker 部署。
-- CI（`Check`）运行 `scripts/check_site.py`（工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量、README 数量与工具列表概览、资产与示例数据声明、首页与监控页双向链接、内联脚本语法）与 `scripts/check_worker.mjs`（Node 加载 worker 并核对返回页面）。
+- CI（`Check`）运行 `scripts/check_site.py`（工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量、README 与 ROADMAP 数量与工具列表概览、资产与示例数据声明、首页与监控页双向链接、内联脚本语法）与 `scripts/check_worker.mjs`（Node 加载 worker 并核对返回页面）。
 - 通过 issue 模板收集收录建议与失效链接反馈，标签为 `tool-suggestion`、`broken-link`。
 - README 已包含站点首页截图（`docs/preview.png`）。
 - 提供 `scripts/check_links.py` 本地外链巡检脚本（并发检查、HEAD 被拒回退 GET、支持 `--json`），用本地 HTTP 服务做单元测试并接入 CI。
 - 搜索支持工具名、描述、英文分类 id 与中文分类名（如「聊天」「翻译」）；无结果时提示可尝试的分类关键词。
-- 分类标签显示各类工具数量（如「全部 (34)」「聊天 (8)」），`scripts/check_site.py` 校验数量与 `tools` 数组一致。
+- 分类标签显示各类工具数量（如「全部 (35)」「聊天 (8)」），`scripts/check_site.py` 校验数量与 `tools` 数组一致。
 - 首页页脚提供进入 `api-monitor.html` 的链接，监控页页脚提供返回首页链接，`scripts/check_site.py` 校验双向链接存在。
 - README 工具列表概览的分类与示例工具名纳入检查：修正 `DeepL 翻译` 为 `DeepL`，`scripts/check_site.py` 新增 `check_readme_tools`，`scripts/test_check_site.py` 新增 `ReadmeToolListTests` 4 项（34 → 38）。
 - `index.html` 与 `api-monitor.html` 内联脚本语法纳入检查：`scripts/check_site.py` 新增 `check_inline_scripts`（调用本机 `node --check`，无 node 时跳过），`scripts/test_check_site.py` 新增 `InlineScriptTests` 3 项（38 → 41）。
 - 修复 `server.js` 路径穿越：请求路径先 URL 解码再 `path.resolve` 并校验仍在仓库根目录内，越界返回 403；`NO_OPEN=1` 时启动不打开浏览器；新增 `scripts/test_server_js.py` 2 项（首页/监控页可访问、`/../README.md` 被拒绝），测试 41 → 43。
 - 搜索支持空格分隔的多关键词（需全部匹配）与中文工具拼音首字母别名（`alias` 字段，如 `wxyy` 匹配文心一言），搜索匹配逻辑抽为 `toolMatchesQuery`；`scripts/check_site.py` 校验中文工具必须有合法且不重复的 `alias`，`scripts/test_check_site.py` 新增 `AliasTests` 4 项，新增 `scripts/test_search_js.py` 4 项（提取校验 + 用 Node 执行搜索匹配函数验证多关键词与别名），测试 43 → 51。
+- ROADMAP 工具数与分类数纳入检查：修正过期的工具数 34 与分类标签示例数字为 35，`scripts/check_site.py` 新增 `check_roadmap_counts`（校验「N 个 AI 工具，覆盖 M 个分类」与「全部 (N)」），`scripts/test_check_site.py` 新增 `RoadmapCountTests` 5 项（51 → 56）。
 
 ## 近期
 
