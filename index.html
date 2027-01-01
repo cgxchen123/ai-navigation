@@ -114,6 +114,7 @@ canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;po
 
   <div class="filter-tabs" id="filterTabs">
     <div class="filter-tab active" data-cat="all">全部</div>
+    <div class="filter-tab" data-cat="fav">❤️ 收藏</div>
     <div class="filter-tab" data-cat="chat">聊天</div>
     <div class="filter-tab" data-cat="image">图像</div>
     <div class="filter-tab" data-cat="search">搜索</div>
@@ -316,7 +317,8 @@ document.getElementById('themeBtn').addEventListener('click', () => {
 function renderCards() {
   const grid = document.getElementById('cardsGrid');
   let filtered = tools;
-  if (currentCat !== 'all') filtered = filtered.filter(t => t.cat === currentCat);
+  if (currentCat === 'fav') filtered = filtered.filter(t => favorites.includes(t.name));
+  else if (currentCat !== 'all') filtered = filtered.filter(t => t.cat === currentCat);
   if (searchQuery) {
     const q = searchQuery.toLowerCase();
     filtered = filtered.filter(t =>
@@ -400,6 +402,7 @@ document.getElementById('cardsGrid').addEventListener('click', e => {
       showToast(`已取消收藏 ${name}`);
     }
     localStorage.setItem('ai_nav_favs', JSON.stringify(favorites));
+    if (currentCat === 'fav') renderCards();
     return;
   }
   const card = e.target.closest('.card');

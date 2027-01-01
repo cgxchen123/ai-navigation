@@ -35,7 +35,7 @@ def main():
     html = INDEX.read_text(encoding="utf-8")
     errors = []
 
-    tabs = set(re.findall(r'data-cat="([^"]+)"', html)) - {"all"}
+    tabs = set(re.findall(r'data-cat="([^"]+)"', html)) - {"all", "fav"}
     if not tabs:
         errors.append("no category tabs found in index.html")
 
