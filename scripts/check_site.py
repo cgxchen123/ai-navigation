@@ -60,6 +60,34 @@ def validate_tools(tools, tabs):
     return errors
 
 
+TAB_LABEL_RE = re.compile(r'data-cat="([^"]+)"[^>]*>([^<]+)<')
+TAB_COUNT_RE = re.compile(r" \((\d+)\)$")
+
+
+def check_tab_counts(html, tools):
+    tabs = TAB_LABEL_RE.findall(html)
+    if not tabs:
+        return ["no category tabs found in index.html"]
+    counts = Counter(tool.get("cat") for tool in tools)
+    errors = []
+    for cat, raw_label in tabs:
+        if cat == "fav":
+            continue
+        label = raw_label.strip()
+        match = TAB_COUNT_RE.search(label)
+        if cat == "all":
+            if not match:
+                errors.append("all tab: missing tool count")
+            elif int(match.group(1)) != len(tools):
+                errors.append(f"all tab: count {match.group(1)} != {len(tools)} tools")
+            continue
+        if not match:
+            errors.append(f"category {cat}: missing tool count in tab label {label!r}")
+        elif int(match.group(1)) != counts.get(cat, 0):
+            errors.append(f"category {cat}: tab count {match.group(1)} != {counts.get(cat, 0)} tools")
+    return errors
+
+
 def check_readme_counts(readme, tools, tabs):
     match = README_COUNT_RE.search(readme)
     if not match:
@@ -126,6 +154,7 @@ def main():
         errors.append("no tools found in tools array")
 
     errors.extend(validate_tools(tools, tabs))
+    errors.extend(check_tab_counts(html, tools))
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     errors.extend(check_readme_counts(readme, tools, tabs))
     errors.extend(check_assets(ROOT, readme))

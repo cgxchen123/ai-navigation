@@ -71,6 +71,49 @@ class ValidateToolsTests(unittest.TestCase):
         self.assertIn("category tab has no tools: image", errors)
 
 
+class TabCountTests(unittest.TestCase):
+    def make_html(self, tabs):
+        return "\n".join(
+            f'<div class="filter-tab" data-cat="{cat}" role="tab">{label}</div>'
+            for cat, label in tabs
+        )
+
+    def test_matching_counts_pass(self):
+        html = self.make_html([
+            ("all", "全部 (2)"),
+            ("fav", "❤️ 收藏"),
+            ("chat", "聊天 (1)"),
+            ("image", "图像 (1)"),
+        ])
+        tools = [make_tool(name="A"), make_tool(name="B", cat="image")]
+        self.assertEqual(check_site.check_tab_counts(html, tools), [])
+
+    def test_category_count_mismatch_reported(self):
+        html = self.make_html([
+            ("all", "全部 (2)"),
+            ("chat", "聊天 (2)"),
+            ("image", "图像 (0)"),
+        ])
+        tools = [make_tool(name="A"), make_tool(name="B", cat="image")]
+        self.assertEqual(
+            check_site.check_tab_counts(html, tools),
+            ["category chat: tab count 2 != 1 tools", "category image: tab count 0 != 1 tools"],
+        )
+
+    def test_all_count_mismatch_reported(self):
+        html = self.make_html([("all", "全部 (3)"), ("chat", "聊天 (1)")])
+        tools = [make_tool(name="A")]
+        self.assertEqual(check_site.check_tab_counts(html, tools), ["all tab: count 3 != 1 tools"])
+
+    def test_missing_count_reported(self):
+        html = self.make_html([("all", "全部"), ("chat", "聊天")])
+        tools = [make_tool(name="A")]
+        self.assertEqual(
+            check_site.check_tab_counts(html, tools),
+            ["all tab: missing tool count", "category chat: missing tool count in tab label '聊天'"],
+        )
+
+
 class ReadmeCountTests(unittest.TestCase):
     def test_matching_counts_pass(self):
         readme = "当前收录 2 个工具，覆盖 2 个分类：\n"
