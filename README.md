@@ -28,6 +28,33 @@
 - 音频（audio）：Suno、ElevenLabs 等
 - 翻译（translate）：DeepL 翻译 等
 
+## 快速开始
+
+无需安装依赖，克隆仓库后直接启动本地预览：
+
+```bash
+git clone https://github.com/cgxchen123/ai-navigation.git
+cd ai-navigation
+python server.py
+```
+
+打开 <http://127.0.0.1:3210> 即可浏览。没有 Python 时可用 Node 版服务器：
+
+```bash
+node server.js
+```
+
+Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务器.bat`（Node 服务器）或 `打开网站.bat` 直接打开页面。也可以直接访问线上版本：<https://cgxchen123.github.io/ai-navigation/>。
+
+## 用法
+
+- 在首页搜索框输入名称或关键词即时筛选工具。
+- 点击分类标签按「聊天 / 图像 / 搜索 / 编程 / 办公 / 视频 / 音频 / 翻译」筛选。
+- 点击卡片上的收藏按钮收藏常用工具，点击主题按钮切换深色 / 浅色主题。
+- 打开 `api-monitor.html` 查看 AI API 状态监控页面。
+
+维护工具数据时，编辑 `index.html` 里的 `tools` 数组，然后运行 `python scripts/build_worker.py` 同步 `worker.js`；提交前运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs`。外链检查与部署步骤见下文对应章节。
+
 ## 目录说明
 
 - `index.html`：站点页面与工具数据（唯一数据源）
@@ -46,10 +73,7 @@
 
 站点已通过 GitHub Pages 发布：`main` 分支根目录的 `index.html` 就是线上页面，推送到 `main` 后自动更新。
 
-本地预览：
-
-- Windows：双击 `启动.bat`（Python 本地服务器）或 `启动服务器.bat`（Node 本地服务器），也可以双击 `打开网站.bat` 直接打开页面。
-- 其他平台：运行 `python server.py` 或 `node server.js`，默认地址 `http://127.0.0.1:3210`。
+本地预览见[快速开始](#快速开始)。
 
 Cloudflare Worker 部署（可选）：
 
