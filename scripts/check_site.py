@@ -31,18 +31,8 @@ def extract_tools(html):
     return tools
 
 
-def main():
-    html = INDEX.read_text(encoding="utf-8")
+def validate_tools(tools, tabs):
     errors = []
-
-    tabs = set(re.findall(r'data-cat="([^"]+)"', html)) - {"all", "fav"}
-    if not tabs:
-        errors.append("no category tabs found in index.html")
-
-    tools = extract_tools(html)
-    if not tools:
-        errors.append("no tools found in tools array")
-
     names = Counter()
     cats = Counter()
     for index, tool in enumerate(tools, 1):
@@ -60,21 +50,18 @@ def main():
             cats[tool["cat"]] += 1
             if tabs and tool["cat"] not in tabs:
                 errors.append(f"{label}: unknown category {tool['cat']}")
-
     for name, count in names.items():
         if count > 1:
             errors.append(f"duplicate tool name: {name}")
-
     for cat in sorted(tabs):
         if cats.get(cat, 0) == 0:
             errors.append(f"category tab has no tools: {cat}")
+    return errors
 
-    if not WORKER.is_file():
-        errors.append("worker.js is missing; run python scripts/build_worker.py")
-    elif WORKER.read_text(encoding="utf-8") != render_worker(html):
-        errors.append("worker.js is out of sync with index.html; run python scripts/build_worker.py")
 
-    for path in sorted(ROOT.rglob("*")):
+def scan_secrets(root):
+    errors = []
+    for path in sorted(root.rglob("*")):
         if ".git" in path.parts or not path.is_file():
             continue
         if path.suffix.lower() in SKIP_SUFFIXES:
@@ -85,7 +72,30 @@ def main():
             continue
         for kind, pattern in SECRET_PATTERNS:
             if pattern.search(text):
-                errors.append(f"possible {kind} in {path.relative_to(ROOT)}")
+                errors.append(f"possible {kind} in {path.relative_to(root)}")
+    return errors
+
+
+def main():
+    html = INDEX.read_text(encoding="utf-8")
+    errors = []
+
+    tabs = set(re.findall(r'data-cat="([^"]+)"', html)) - {"all", "fav"}
+    if not tabs:
+        errors.append("no category tabs found in index.html")
+
+    tools = extract_tools(html)
+    if not tools:
+        errors.append("no tools found in tools array")
+
+    errors.extend(validate_tools(tools, tabs))
+
+    if not WORKER.is_file():
+        errors.append("worker.js is missing; run python scripts/build_worker.py")
+    elif WORKER.read_text(encoding="utf-8") != render_worker(html):
+        errors.append("worker.js is out of sync with index.html; run python scripts/build_worker.py")
+
+    errors.extend(scan_secrets(ROOT))
 
     if errors:
         print("FAIL")
@@ -93,6 +103,7 @@ def main():
             print(" -", error)
         return 1
 
+    cats = {tool.get("cat") for tool in tools if tool.get("cat")}
     print(f"OK: {len(tools)} tools in {len(cats)} categories, {len(tabs)} category tabs")
     return 0
 
