@@ -52,7 +52,7 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 - 在首页搜索框输入名称或关键词即时筛选工具；按 / 聚焦搜索框，按 Esc 清空搜索并退出输入框。
 - 点击分类标签按「聊天 / 图像 / 搜索 / 编程 / 办公 / 视频 / 音频 / 翻译」筛选。
 - 点击卡片上的收藏按钮收藏常用工具，点击「❤️ 收藏」标签只看已收藏的工具，点击主题按钮切换深色 / 浅色主题。
-- 打开 `api-monitor.html` 查看 AI API 状态监控页面。
+- 打开 `api-monitor.html` 查看 AI API 状态监控演示页面（状态与数字为示例数据，非实时监控）。
 
 维护工具数据时，编辑 `index.html` 里的 `tools` 数组，然后运行 `python scripts/build_worker.py` 同步 `worker.js`；提交前运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs`。外链检查与部署步骤见下文对应章节。
 
@@ -66,7 +66,7 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 - `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
 - `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
 - `server.py` / `server.js`：本地预览服务器，默认端口 3210
-- `api-monitor.html`：AI API 状态监控页面
+- `api-monitor.html`：AI API 状态监控演示页面（示例数据）
 - `deploy.js`：可选的 Cloudflare Worker 部署脚本，从环境变量读取凭据
 - `docs/preview.png`：README 中使用的站点首页截图
 
