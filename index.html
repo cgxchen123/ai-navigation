@@ -201,7 +201,16 @@ const quotes = [
   '伟大的工具让平凡的人做出不平凡的事。',
 ];
 
-let favorites = JSON.parse(localStorage.getItem('ai_nav_favs') || '[]');
+function loadFavorites() {
+  try {
+    const stored = JSON.parse(localStorage.getItem('ai_nav_favs') || '[]');
+    return Array.isArray(stored) ? stored.filter(name => typeof name === 'string') : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+let favorites = loadFavorites();
 let currentCat = 'all';
 let searchQuery = '';
 let isDark = localStorage.getItem('ai_nav_theme') !== 'light';
@@ -329,7 +338,11 @@ function renderCards() {
   }
   document.getElementById('searchCount').textContent = filtered.length > 0 ? `${filtered.length} 个工具` : '';
   if (filtered.length === 0) {
-    grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>没有找到匹配的工具</p></div>`;
+    if (currentCat === 'fav' && favorites.length === 0) {
+      grid.innerHTML = `<div class="empty-state"><div class="icon">❤️</div><p>还没有收藏：点击卡片右上角的 🤍 即可收藏常用工具</p></div>`;
+    } else {
+      grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>没有找到匹配的工具</p></div>`;
+    }
     return;
   }
   grid.innerHTML = filtered.map((t, i) => {
@@ -402,6 +415,7 @@ document.getElementById('cardsGrid').addEventListener('click', e => {
       showToast(`已取消收藏 ${name}`);
     }
     localStorage.setItem('ai_nav_favs', JSON.stringify(favorites));
+    updateFavCount();
     if (currentCat === 'fav') renderCards();
     return;
   }
@@ -424,6 +438,11 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2000);
 }
 
+function updateFavCount() {
+  const tab = document.querySelector('.filter-tab[data-cat="fav"]');
+  if (tab) tab.textContent = favorites.length ? `❤️ 收藏 (${favorites.length})` : '❤️ 收藏';
+}
+updateFavCount();
 renderCards();
 </script>
 </body>
