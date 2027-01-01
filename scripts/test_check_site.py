@@ -71,6 +71,33 @@ class ValidateToolsTests(unittest.TestCase):
         self.assertIn("category tab has no tools: image", errors)
 
 
+class AliasTests(unittest.TestCase):
+    def test_repository_chinese_tools_have_aliases(self):
+        html = check_site.INDEX.read_text(encoding="utf-8")
+        tools = check_site.extract_tools(html)
+        tabs = set(check_site.re.findall(r'data-cat="([^"]+)"', html)) - {"all", "fav"}
+        self.assertEqual(check_site.validate_tools(tools, tabs), [])
+        chinese = [tool for tool in tools if check_site.CJK_RE.search(tool.get("name", ""))]
+        self.assertTrue(chinese)
+        for tool in chinese:
+            self.assertTrue(tool.get("alias"), tool["name"])
+
+    def test_missing_alias_reported(self):
+        tool = make_tool(name="文心一言")
+        errors = check_site.validate_tools([tool], {"chat"})
+        self.assertIn("文心一言: missing alias for Chinese tool name", errors)
+
+    def test_invalid_alias_reported(self):
+        tool = make_tool(name="文心一言", alias="WXYY")
+        errors = check_site.validate_tools([tool], {"chat"})
+        self.assertIn("文心一言: invalid alias WXYY", errors)
+
+    def test_duplicate_alias_reported(self):
+        tools = [make_tool(name="A", alias="gpt"), make_tool(name="B", alias="gpt")]
+        errors = check_site.validate_tools(tools, {"chat"})
+        self.assertIn("duplicate tool alias: gpt", errors)
+
+
 class TabCountTests(unittest.TestCase):
     def make_html(self, tabs):
         return "\n".join(

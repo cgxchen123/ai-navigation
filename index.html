@@ -110,7 +110,7 @@ canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;po
 
   <div class="search-box">
     <span class="search-icon">🔍</span>
-    <input type="text" id="searchInput" placeholder="搜索工具名、功能或分类...（按 / 聚焦）" aria-label="搜索 AI 工具">
+    <input type="text" id="searchInput" placeholder="搜索工具名、功能、分类或拼音首字母...（按 / 聚焦）" aria-label="搜索 AI 工具">
     <span class="search-count" id="searchCount"></span>
   </div>
 
@@ -144,23 +144,23 @@ const tools = [
   {name:'Claude',desc:'Anthropic 的 AI 助手',url:'https://claude.ai',cat:'chat',icon:'🧠',color:'#d97706'},
   {name:'Gemini',desc:'Google 的 AI 助手',url:'https://gemini.google.com',cat:'chat',icon:'💎',color:'#4285f4'},
   {name:'DeepSeek',desc:'国内优秀的 AI 大模型',url:'https://chat.deepseek.com',cat:'chat',icon:'🔍',color:'#6366f1'},
-  {name:'文心一言',desc:'百度大语言模型',url:'https://yiyan.baidu.com',cat:'chat',icon:'📖',color:'#2563eb'},
-  {name:'通义千问',desc:'阿里大语言模型',url:'https://tongyi.aliyun.com',cat:'chat',icon:'🔮',color:'#7c3aed'},
+  {name:'文心一言',desc:'百度大语言模型',url:'https://yiyan.baidu.com',cat:'chat',icon:'📖',color:'#2563eb',alias:'wxyy'},
+  {name:'通义千问',desc:'阿里大语言模型',url:'https://tongyi.aliyun.com',cat:'chat',icon:'🔮',color:'#7c3aed',alias:'tyqw'},
   {name:'Kimi',desc:'月之暗面 AI 助手',url:'https://kimi.moonshot.cn',cat:'chat',icon:'🌙',color:'#0891b2'},
-  {name:'豆包',desc:'字节跳动 AI 助手',url:'https://www.doubao.com',cat:'chat',icon:'💬',color:'#f59e0b'},
+  {name:'豆包',desc:'字节跳动 AI 助手',url:'https://www.doubao.com',cat:'chat',icon:'💬',color:'#f59e0b',alias:'db'},
 
   // 图像
   {name:'Midjourney',desc:'最优质的 AI 图像生成工具',url:'https://midjourney.com',cat:'image',icon:'🎨',color:'#6366f1',new:true},
   {name:'DALL-E',desc:'OpenAI 图像生成',url:'https://openai.com/dall-e-3',cat:'image',icon:'🖼️',color:'#10a37f'},
   {name:'Stable Diffusion',desc:'开源图像生成模型',url:'https://stability.ai',cat:'image',icon:'🎭',color:'#ec4899'},
   {name:'Leonardo AI',desc:'AI 艺术创作平台',url:'https://leonardo.ai',cat:'image',icon:'🎪',color:'#8b5cf6'},
-  {name:'即梦 AI',desc:'字节跳动图像生成',url:'https://jimeng.jianying.com',cat:'image',icon:'🎬',color:'#f43f5e'},
-  {name:'可灵 AI',desc:'快手 AI 图像视频生成',url:'https://klingai.kuaishou.com',cat:'image',icon:'⚡',color:'#f97316'},
+  {name:'即梦 AI',desc:'字节跳动图像生成',url:'https://jimeng.jianying.com',cat:'image',icon:'🎬',color:'#f43f5e',alias:'jm'},
+  {name:'可灵 AI',desc:'快手 AI 图像视频生成',url:'https://klingai.kuaishou.com',cat:'image',icon:'⚡',color:'#f97316',alias:'kl'},
 
   // 搜索
   {name:'Perplexity',desc:'AI 搜索引擎',url:'https://www.perplexity.ai',cat:'search',icon:'🔎',color:'#0ea5e9'},
   {name:'Phind',desc:'程序员专属 AI 搜索',url:'https://www.phind.com',cat:'search',icon:'💻',color:'#22c55e'},
-  {name:'秘塔搜索',desc:'无广告 AI 搜索',url:'https://metaso.cn',cat:'search',icon:'🔍',color:'#3b82f6'},
+  {name:'秘塔搜索',desc:'无广告 AI 搜索',url:'https://metaso.cn',cat:'search',icon:'🔍',color:'#3b82f6',alias:'mtss'},
 
   // 编程
   {name:'Cursor',desc:'AI 代码编辑器',url:'https://cursor.sh',cat:'coding',icon:'⚡',color:'#00d4aa'},
@@ -173,8 +173,8 @@ const tools = [
 
   // 办公
   {name:'Notion AI',desc:'AI 辅助笔记和协作',url:'https://notion.so',cat:'office',icon:'📝',color:'#000000'},
-  {name:'飞书妙记',desc:'飞书会议转文字，智能纪要',url:'https://www.feishu.cn/product/minutes',cat:'office',icon:'📝',color:'#00cec9'},
-  {name:'腾讯文档AI',desc:'腾讯在线文档 + AI 辅助',url:'https://docs.qq.com',cat:'office',icon:'📄',color:'#0984e3'},
+  {name:'飞书妙记',desc:'飞书会议转文字，智能纪要',url:'https://www.feishu.cn/product/minutes',cat:'office',icon:'📝',color:'#00cec9',alias:'fsmj'},
+  {name:'腾讯文档AI',desc:'腾讯在线文档 + AI 辅助',url:'https://docs.qq.com',cat:'office',icon:'📄',color:'#0984e3',alias:'txwd'},
 
   // 视频
   {name:'Runway',desc:'AI 视频生成与编辑工具',url:'https://runwayml.com',cat:'video',icon:'🎬',color:'#e84393'},
@@ -188,7 +188,7 @@ const tools = [
 
   // 翻译
   {name:'DeepL',desc:'最准确的 AI 翻译工具',url:'https://www.deepl.com',cat:'translate',icon:'🌐',color:'#0984e3'},
-  {name:'剑桥词典AI',desc:'AI 辅助词典和翻译',url:'https://dictionary.cambridge.org',cat:'translate',icon:'📖',color:'#e17055'},
+  {name:'剑桥词典AI',desc:'AI 辅助词典和翻译',url:'https://dictionary.cambridge.org',cat:'translate',icon:'📖',color:'#e17055',alias:'jqcd'},
 ];
 
 const quotes = [
@@ -326,26 +326,26 @@ document.getElementById('themeBtn').addEventListener('click', () => {
   applyTheme();
 });
 
+function toolMatchesQuery(t, query, label) {
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const haystack = [t.name, t.desc, t.cat, label, t.alias || ''].join(' ').toLowerCase();
+  return terms.every(term => haystack.includes(term));
+}
+
 function renderCards() {
   const grid = document.getElementById('cardsGrid');
   let filtered = tools;
   if (currentCat === 'fav') filtered = filtered.filter(t => favorites.includes(t.name));
   else if (currentCat !== 'all') filtered = filtered.filter(t => t.cat === currentCat);
   if (searchQuery) {
-    const q = searchQuery.toLowerCase();
-    filtered = filtered.filter(t =>
-      t.name.toLowerCase().includes(q) ||
-      t.desc.toLowerCase().includes(q) ||
-      t.cat.toLowerCase().includes(q) ||
-      catLabel(t.cat).toLowerCase().includes(q)
-    );
+    filtered = filtered.filter(t => toolMatchesQuery(t, searchQuery, catLabel(t.cat)));
   }
   document.getElementById('searchCount').textContent = filtered.length > 0 ? `${filtered.length} 个工具` : '';
   if (filtered.length === 0) {
     if (currentCat === 'fav' && favorites.length === 0) {
       grid.innerHTML = `<div class="empty-state"><div class="icon">❤️</div><p>还没有收藏：点击卡片右上角的 🤍 即可收藏常用工具</p></div>`;
     } else {
-      grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>没有找到匹配的工具，试试工具名、功能或分类（如「聊天」「翻译」）</p></div>`;
+      grid.innerHTML = `<div class="empty-state"><div class="icon">🔍</div><p>没有找到匹配的工具，试试工具名、功能、分类（如「聊天」「翻译」）或拼音首字母（如「wxyy」）</p></div>`;
     }
     return;
   }

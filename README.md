@@ -8,7 +8,7 @@
 
 ## 功能
 
-- 🔍 搜索 AI 工具（支持工具名、描述、英文分类 id 与中文分类名，例如搜「聊天」「翻译」能匹配对应分类）
+- 🔍 搜索 AI 工具（支持工具名、描述、英文分类 id、中文分类名与中文工具拼音首字母别名，空格分隔多个关键词需同时匹配；例如搜「聊天」「翻译」能匹配对应分类，搜「wxyy」能匹配文心一言）
 - 📁 分类筛选（聊天、图像、编程、办公等，标签显示各类工具数量，如「聊天 (8)」）
 - ❤️ 收藏常用工具（「收藏」标签显示数量，空收藏时有引导提示）
 - 🌙/☀️ 深色/浅色主题切换
@@ -49,23 +49,24 @@ Windows 用户也可以双击 `启动.bat`（Python 服务器）、`启动服务
 
 ## 用法
 
-- 在首页搜索框输入名称或关键词即时筛选工具；按 / 聚焦搜索框，按 Esc 清空搜索并退出输入框。
+- 在首页搜索框输入名称或关键词即时筛选工具，支持空格分隔多个关键词（需同时匹配）与中文工具拼音首字母（如 `wxyy` 匹配文心一言）；按 / 聚焦搜索框，按 Esc 清空搜索并退出输入框。
 - 点击分类标签按「聊天 / 图像 / 搜索 / 编程 / 办公 / 视频 / 音频 / 翻译」筛选，标签括号中的数字是该分类的工具数量；键盘可用 Tab 聚焦标签、Enter 或空格切换，标签带 `role="tab"` 与 `aria-selected` 状态，搜索框与主题按钮有 `aria-label`。
 - 点击卡片上的收藏按钮收藏常用工具，「❤️ 收藏」标签会显示已收藏数量，点击后只看已收藏的工具；还没有收藏时页面会提示如何收藏。收藏记录保存在浏览器 localStorage，数据损坏时自动回退为空列表；点击主题按钮切换深色 / 浅色主题。
 - 首页页脚的「API 状态监控（演示）」链接可打开 `api-monitor.html` 查看 AI API 状态监控演示页面（状态与数字为示例数据，非实时监控），监控页页脚有返回工具导航首页的链接。
 
-维护工具数据时，编辑 `index.html` 里的 `tools` 数组，然后运行 `python scripts/build_worker.py` 同步 `worker.js`；提交前运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs`。外链检查与部署步骤见下文对应章节。
+维护工具数据时，编辑 `index.html` 里的 `tools` 数组（中文工具名需提供 `alias` 拼音首字母，如 `wxyy`），然后运行 `python scripts/build_worker.py` 同步 `worker.js`；提交前运行 `python scripts/check_site.py` 和 `node scripts/check_worker.mjs`。外链检查与部署步骤见下文对应章节。
 
 ## 目录说明
 
 - `index.html`：站点页面与工具数据（唯一数据源）
 - `worker.js`：由 `scripts/build_worker.py` 从 `index.html` 生成的 Cloudflare Worker 版本，不要手改
 - `scripts/build_worker.py`：根据 `index.html` 重新生成 `worker.js`
-- `scripts/check_site.py`：校验工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量与 `tools` 一致、README 的「当前收录 N 个工具，覆盖 M 个分类」数量一致、README 工具列表概览的分类与示例工具名与 `tools` 一致，以及 `api-monitor.html` / `docs/preview.png` 存在、README 提及、`api-monitor.html` 的示例数据声明与返回 `index.html` 链接、首页到 `api-monitor.html` 的入口链接、`index.html` 与 `api-monitor.html` 内联脚本语法（调用本机 `node --check`，无 node 时跳过）
+- `scripts/check_site.py`：校验工具字段、分类、重复项、中文工具别名（`alias` 必填、小写字母或空格分隔、不重复）、密钥模式、worker 同步、分类标签数量与 `tools` 一致、README 的「当前收录 N 个工具，覆盖 M 个分类」数量一致、README 工具列表概览的分类与示例工具名与 `tools` 一致，以及 `api-monitor.html` / `docs/preview.png` 存在、README 提及、`api-monitor.html` 的示例数据声明与返回 `index.html` 链接、首页到 `api-monitor.html` 的入口链接、`index.html` 与 `api-monitor.html` 内联脚本语法（调用本机 `node --check`，无 node 时跳过）
 - `scripts/check_worker.mjs`：用 Node 加载 worker 并核对返回页面
 - `scripts/check_links.py`：并发检查工具官网链接可达性（本地运行，需要外网）
 - `scripts/test_check_links.py`：用本地 HTTP 服务测试外链巡检脚本
-- `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类校验、标签数量、README 数量与工具列表概览、资产检查（含首页与监控页双向链接）、内联脚本语法与密钥扫描
+- `scripts/test_check_site.py`：测试 `check_site.py` 的工具字段/分类与别名校验、标签数量、README 数量与工具列表概览、资产检查（含首页与监控页双向链接）、内联脚本语法与密钥扫描
+- `scripts/test_search_js.py`：提取 `index.html` 的 `tools`、`catLabel` 与 `toolMatchesQuery`，用 Node 执行验证多关键词与拼音首字母别名匹配
 - `scripts/test_server_js.py`：启动本地 `server.js` 验证首页/监控页可访问与路径穿越被拒绝
 - `server.py` / `server.js`：本地预览服务器，默认端口 3210
 - `api-monitor.html`：AI API 状态监控演示页面（示例数据）

@@ -14,6 +14,7 @@
 - README 工具列表概览的分类与示例工具名纳入检查：修正 `DeepL 翻译` 为 `DeepL`，`scripts/check_site.py` 新增 `check_readme_tools`，`scripts/test_check_site.py` 新增 `ReadmeToolListTests` 4 项（34 → 38）。
 - `index.html` 与 `api-monitor.html` 内联脚本语法纳入检查：`scripts/check_site.py` 新增 `check_inline_scripts`（调用本机 `node --check`，无 node 时跳过），`scripts/test_check_site.py` 新增 `InlineScriptTests` 3 项（38 → 41）。
 - 修复 `server.js` 路径穿越：请求路径先 URL 解码再 `path.resolve` 并校验仍在仓库根目录内，越界返回 403；`NO_OPEN=1` 时启动不打开浏览器；新增 `scripts/test_server_js.py` 2 项（首页/监控页可访问、`/../README.md` 被拒绝），测试 41 → 43。
+- 搜索支持空格分隔的多关键词（需全部匹配）与中文工具拼音首字母别名（`alias` 字段，如 `wxyy` 匹配文心一言），搜索匹配逻辑抽为 `toolMatchesQuery`；`scripts/check_site.py` 校验中文工具必须有合法且不重复的 `alias`，`scripts/test_check_site.py` 新增 `AliasTests` 4 项，新增 `scripts/test_search_js.py` 4 项（提取校验 + 用 Node 执行搜索匹配函数验证多关键词与别名），测试 43 → 51。
 
 ## 近期
 

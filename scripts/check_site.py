@@ -17,6 +17,8 @@ INDEX = ROOT / "index.html"
 WORKER = ROOT / "worker.js"
 
 REQUIRED_FIELDS = ("name", "desc", "url", "cat", "icon", "color")
+CJK_RE = re.compile(r"[\u4e00-\u9fff]")
+ALIAS_RE = re.compile(r"^[a-z]+( [a-z]+)*$")
 SECRET_PATTERNS = (
     ("Cloudflare API token", re.compile(r"\b(?:cfoat|cfut)_[A-Za-z0-9_\-.]{10,}")),
     ("GitHub token", re.compile(r"\b(?:gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,})")),
@@ -40,11 +42,19 @@ def validate_tools(tools, tabs):
     errors = []
     names = Counter()
     cats = Counter()
+    aliases = Counter()
     for index, tool in enumerate(tools, 1):
         label = tool.get("name") or f"tool #{index}"
         for field in REQUIRED_FIELDS:
             if not tool.get(field):
                 errors.append(f"{label}: missing field {field}")
+        alias = tool.get("alias")
+        if CJK_RE.search(tool.get("name", "")) and not alias:
+            errors.append(f"{label}: missing alias for Chinese tool name")
+        if alias:
+            if not ALIAS_RE.match(alias):
+                errors.append(f"{label}: invalid alias {alias}")
+            aliases[alias] += 1
         if tool.get("name"):
             names[tool["name"]] += 1
         if tool.get("url") and not re.match(r"^https?://", tool["url"]):
@@ -58,6 +68,9 @@ def validate_tools(tools, tabs):
     for name, count in names.items():
         if count > 1:
             errors.append(f"duplicate tool name: {name}")
+    for alias, count in aliases.items():
+        if count > 1:
+            errors.append(f"duplicate tool alias: {alias}")
     for cat in sorted(tabs):
         if cats.get(cat, 0) == 0:
             errors.append(f"category tab has no tools: {cat}")
