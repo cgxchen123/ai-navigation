@@ -142,7 +142,7 @@ class ReadmeCountTests(unittest.TestCase):
 
 
 class AssetTests(unittest.TestCase):
-    def make_root(self, tmp, monitor="<p>静态演示页面：服务状态与可用率为示例数据，数字每次刷新随机生成，并非实时监控</p>", preview=True):
+    def make_root(self, tmp, monitor='<p>静态演示页面：服务状态与可用率为示例数据，数字每次刷新随机生成，并非实时监控</p><a href="index.html">返回</a>', preview=True):
         root = Path(tmp)
         (root / "docs").mkdir(parents=True, exist_ok=True)
         (root / "api-monitor.html").write_text(monitor, encoding="utf-8")
@@ -168,6 +168,13 @@ class AssetTests(unittest.TestCase):
             root = self.make_root(tmp, monitor="<p>AI API 状态监控</p>")
             errors = check_site.check_assets(root, "api-monitor.html docs/preview.png")
             self.assertTrue(any("sample-data disclaimer" in error for error in errors))
+
+    def test_missing_back_link_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = self.make_root(tmp, monitor="<p>示例数据 非实时监控</p>")
+            readme = "![preview](docs/preview.png)\n打开 api-monitor.html 查看演示\n"
+            errors = check_site.check_assets(root, readme)
+            self.assertEqual(errors, ["api-monitor.html: missing link back to index.html"])
 
     def test_missing_preview_and_readme_mentions_reported(self):
         with tempfile.TemporaryDirectory() as tmp:

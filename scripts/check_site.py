@@ -115,6 +115,8 @@ def check_assets(root, readme):
         text = monitor.read_text(encoding="utf-8")
         if "示例数据" not in text or "非实时监控" not in text:
             errors.append("api-monitor.html: missing sample-data disclaimer (示例数据 / 非实时监控)")
+        if 'href="index.html"' not in text:
+            errors.append("api-monitor.html: missing link back to index.html")
     if not preview.is_file():
         errors.append("docs/preview.png: missing")
     if "api-monitor.html" not in readme:

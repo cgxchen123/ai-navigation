@@ -4,12 +4,13 @@
 
 - 34 个 AI 工具，覆盖 8 个分类（chat、image、search、coding、office、video、audio、translate）。
 - 纯静态单页 `index.html`，通过 GitHub Pages 发布；`worker.js` 由 `scripts/build_worker.py` 从 `index.html` 生成，供可选的 Cloudflare Worker 部署。
-- CI（`Check`）运行 `scripts/check_site.py`（工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量、资产与示例数据声明）与 `scripts/check_worker.mjs`（Node 加载 worker 并核对返回页面）。
+- CI（`Check`）运行 `scripts/check_site.py`（工具字段、分类、重复项、密钥模式、worker 同步、分类标签数量、资产与示例数据声明、返回首页链接）与 `scripts/check_worker.mjs`（Node 加载 worker 并核对返回页面）。
 - 通过 issue 模板收集收录建议与失效链接反馈，标签为 `tool-suggestion`、`broken-link`。
 - README 已包含站点首页截图（`docs/preview.png`）。
 - 提供 `scripts/check_links.py` 本地外链巡检脚本（并发检查、HEAD 被拒回退 GET、支持 `--json`），用本地 HTTP 服务做单元测试并接入 CI。
 - 搜索支持工具名、描述、英文分类 id 与中文分类名（如「聊天」「翻译」）；无结果时提示可尝试的分类关键词。
 - 分类标签显示各类工具数量（如「全部 (34)」「聊天 (8)」），`scripts/check_site.py` 校验数量与 `tools` 数组一致。
+- `api-monitor.html` 页脚提供返回工具导航首页链接，`scripts/check_site.py` 校验该链接存在。
 
 ## 近期
 
