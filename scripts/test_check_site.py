@@ -230,6 +230,31 @@ class AssetTests(unittest.TestCase):
             self.assertIn("README.md: docs/preview.png not referenced", errors)
 
 
+class InlineScriptTests(unittest.TestCase):
+    def test_repository_inline_scripts_compile(self):
+        self.assertEqual(check_site.check_inline_scripts(check_site.ROOT), [])
+
+    def test_inline_script_syntax_error_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.html").write_text("<script>const = ;</script>\n", encoding="utf-8")
+            (root / "api-monitor.html").write_text("<script>console.log(1);</script>\n", encoding="utf-8")
+            self.assertEqual(
+                check_site.check_inline_scripts(root),
+                ["index.html: inline script #1 syntax error"],
+            )
+
+    def test_missing_inline_script_reported(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "index.html").write_text("<p>hi</p>\n", encoding="utf-8")
+            (root / "api-monitor.html").write_text("<script>console.log(1);</script>\n", encoding="utf-8")
+            self.assertEqual(
+                check_site.check_inline_scripts(root),
+                ["index.html: no inline script found"],
+            )
+
+
 class ScanSecretsTests(unittest.TestCase):
     def test_detects_github_token(self):
         with tempfile.TemporaryDirectory() as tmp:

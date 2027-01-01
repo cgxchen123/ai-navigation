@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
 """Static checks for the AI navigation site."""
 
+import os
 import re
+import shutil
+import subprocess
+import tempfile
 import sys
 from collections import Counter
 from pathlib import Path
@@ -164,6 +168,34 @@ def check_assets(root, readme):
     return errors
 
 
+def check_inline_scripts(root):
+    node = shutil.which("node")
+    if node is None:
+        return []
+    errors = []
+    for name in ("index.html", "api-monitor.html"):
+        path = root / name
+        if not path.is_file():
+            errors.append(f"{name}: missing")
+            continue
+        html = path.read_text(encoding="utf-8")
+        scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>(.*?)</script>", html, re.S | re.I)
+        if not scripts:
+            errors.append(f"{name}: no inline script found")
+            continue
+        for index, code in enumerate(scripts, 1):
+            with tempfile.NamedTemporaryFile("w", suffix=".js", encoding="utf-8", delete=False) as handle:
+                handle.write(code)
+                tmp_path = handle.name
+            try:
+                result = subprocess.run([node, "--check", tmp_path], capture_output=True, text=True)
+            finally:
+                os.unlink(tmp_path)
+            if result.returncode != 0:
+                errors.append(f"{name}: inline script #{index} syntax error")
+    return errors
+
+
 def scan_secrets(root):
     errors = []
     for path in sorted(root.rglob("*")):
@@ -200,6 +232,7 @@ def main():
     errors.extend(check_readme_counts(readme, tools, tabs))
     errors.extend(check_readme_tools(readme, tools, tabs))
     errors.extend(check_assets(ROOT, readme))
+    errors.extend(check_inline_scripts(ROOT))
 
     if not WORKER.is_file():
         errors.append("worker.js is missing; run python scripts/build_worker.py")
