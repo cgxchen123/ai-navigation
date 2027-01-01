@@ -8,6 +8,7 @@
 - 通过 issue 模板收集收录建议与失效链接反馈，标签为 `tool-suggestion`、`broken-link`。
 - README 已包含站点首页截图（`docs/preview.png`）。
 - 提供 `scripts/check_links.py` 本地外链巡检脚本（并发检查、HEAD 被拒回退 GET、支持 `--json`），用本地 HTTP 服务做单元测试并接入 CI。
+- 搜索支持工具名、描述、英文分类 id 与中文分类名（如「聊天」「翻译」）；无结果时提示可尝试的分类关键词。
 
 ## 近期
 
