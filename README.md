@@ -124,3 +124,19 @@ python -m unittest discover -s scripts -p "test_*.py" -v
 ## 许可证
 
 [MIT](LICENSE)
+
+<!-- repo-stats:start -->
+## 仓库数据
+
+| 指标 | 数量 |
+| --- | ---: |
+| 收藏（Stars） | 0 |
+| 关注（Watchers） | 0 |
+| 复刻（Forks） | 2 |
+| 最近 14 天浏览（独立访客） | 7（5） |
+| 累计浏览 | 7 |
+| 最近 14 天克隆（独立克隆） | 356（117） |
+| 累计克隆 | 356 |
+
+<sub>数据来自 GitHub Traffic API；最近 14 天由 GitHub 提供，累计值由每日自动记录。最后更新：2027-01-02</sub>
+<!-- repo-stats:end -->
