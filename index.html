@@ -115,15 +115,15 @@ canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;po
   </div>
 
   <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="工具分类">
-    <div class="filter-tab active" data-cat="all" role="tab" tabindex="0" aria-selected="true">全部 (48)</div>
+    <div class="filter-tab active" data-cat="all" role="tab" tabindex="0" aria-selected="true">全部 (50)</div>
     <div class="filter-tab" data-cat="fav" role="tab" tabindex="0" aria-selected="false">❤️ 收藏</div>
     <div class="filter-tab" data-cat="chat" role="tab" tabindex="0" aria-selected="false">聊天 (8)</div>
     <div class="filter-tab" data-cat="image" role="tab" tabindex="0" aria-selected="false">图像 (6)</div>
     <div class="filter-tab" data-cat="search" role="tab" tabindex="0" aria-selected="false">搜索 (5)</div>
     <div class="filter-tab" data-cat="coding" role="tab" tabindex="0" aria-selected="false">编程 (14)</div>
     <div class="filter-tab" data-cat="office" role="tab" tabindex="0" aria-selected="false">办公 (4)</div>
-    <div class="filter-tab" data-cat="video" role="tab" tabindex="0" aria-selected="false">视频 (4)</div>
-    <div class="filter-tab" data-cat="audio" role="tab" tabindex="0" aria-selected="false">音频 (4)</div>
+    <div class="filter-tab" data-cat="video" role="tab" tabindex="0" aria-selected="false">视频 (5)</div>
+    <div class="filter-tab" data-cat="audio" role="tab" tabindex="0" aria-selected="false">音频 (5)</div>
     <div class="filter-tab" data-cat="translate" role="tab" tabindex="0" aria-selected="false">翻译 (3)</div>
   </div>
 
@@ -192,12 +192,14 @@ const tools = [
   {name:'Sora',desc:'OpenAI 视频生成模型',url:'https://openai.com/sora',cat:'video',icon:'🎥',color:'#00b894'},
   {name:'Pika',desc:'AI 视频生成，简单易用',url:'https://pika.art',cat:'video',icon:'🎞️',color:'#a29bfe'},
   {name:'海螺 AI',desc:'MiniMax 海螺 AI 视频生成，输入文字或图片生成短视频',url:'https://hailuoai.com',cat:'video',icon:'🐚',color:'#0f766e',alias:'hlai'},
+  {name:'Kling',desc:'快手可灵 AI 视频生成，输入文字或图片生成短视频',url:'https://klingai.com',cat:'video',icon:'🎬',color:'#ef4444'},
 
   // 音频
   {name:'Suno',desc:'AI 音乐生成，输入歌词出歌曲',url:'https://suno.com',cat:'audio',icon:'🎵',color:'#fd79a8',new:true},
   {name:'ElevenLabs',desc:'AI 语音克隆和合成',url:'https://elevenlabs.io',cat:'audio',icon:'🎙️',color:'#fdcb6e'},
   {name:'RVC',desc:'AI 歌声转换，声音克隆',url:'https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI',cat:'audio',icon:'🔊',color:'#6c5ce7'},
   {name:'Descript',desc:'AI 音频与视频编辑，转写后像文档一样剪辑',url:'https://www.descript.com',cat:'audio',icon:'🎧',color:'#f97316'},
+  {name:'Murf',desc:'AI 文本转语音与配音工具，支持多语言语音与视频配音',url:'https://murf.ai',cat:'audio',icon:'🎤',color:'#0ea5e9'},
 
   // 翻译
   {name:'DeepL',desc:'最准确的 AI 翻译工具',url:'https://www.deepl.com',cat:'translate',icon:'🌐',color:'#0984e3'},
