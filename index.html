@@ -115,16 +115,16 @@ canvas#particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;po
   </div>
 
   <div class="filter-tabs" id="filterTabs" role="tablist" aria-label="工具分类">
-    <div class="filter-tab active" data-cat="all" role="tab" tabindex="0" aria-selected="true">全部 (44)</div>
+    <div class="filter-tab active" data-cat="all" role="tab" tabindex="0" aria-selected="true">全部 (46)</div>
     <div class="filter-tab" data-cat="fav" role="tab" tabindex="0" aria-selected="false">❤️ 收藏</div>
     <div class="filter-tab" data-cat="chat" role="tab" tabindex="0" aria-selected="false">聊天 (8)</div>
     <div class="filter-tab" data-cat="image" role="tab" tabindex="0" aria-selected="false">图像 (6)</div>
     <div class="filter-tab" data-cat="search" role="tab" tabindex="0" aria-selected="false">搜索 (4)</div>
     <div class="filter-tab" data-cat="coding" role="tab" tabindex="0" aria-selected="false">编程 (13)</div>
     <div class="filter-tab" data-cat="office" role="tab" tabindex="0" aria-selected="false">办公 (4)</div>
-    <div class="filter-tab" data-cat="video" role="tab" tabindex="0" aria-selected="false">视频 (3)</div>
+    <div class="filter-tab" data-cat="video" role="tab" tabindex="0" aria-selected="false">视频 (4)</div>
     <div class="filter-tab" data-cat="audio" role="tab" tabindex="0" aria-selected="false">音频 (4)</div>
-    <div class="filter-tab" data-cat="translate" role="tab" tabindex="0" aria-selected="false">翻译 (2)</div>
+    <div class="filter-tab" data-cat="translate" role="tab" tabindex="0" aria-selected="false">翻译 (3)</div>
   </div>
 
   <div class="cards-grid" id="cardsGrid"></div>
@@ -189,6 +189,7 @@ const tools = [
   {name:'Runway',desc:'AI 视频生成与编辑工具',url:'https://runwayml.com',cat:'video',icon:'🎬',color:'#e84393'},
   {name:'Sora',desc:'OpenAI 视频生成模型',url:'https://openai.com/sora',cat:'video',icon:'🎥',color:'#00b894'},
   {name:'Pika',desc:'AI 视频生成，简单易用',url:'https://pika.art',cat:'video',icon:'🎞️',color:'#a29bfe'},
+  {name:'海螺 AI',desc:'MiniMax 海螺 AI 视频生成，输入文字或图片生成短视频',url:'https://hailuoai.com',cat:'video',icon:'🐚',color:'#0f766e',alias:'hlai'},
 
   // 音频
   {name:'Suno',desc:'AI 音乐生成，输入歌词出歌曲',url:'https://suno.com',cat:'audio',icon:'🎵',color:'#fd79a8',new:true},
@@ -199,6 +200,7 @@ const tools = [
   // 翻译
   {name:'DeepL',desc:'最准确的 AI 翻译工具',url:'https://www.deepl.com',cat:'translate',icon:'🌐',color:'#0984e3'},
   {name:'剑桥词典AI',desc:'AI 辅助词典和翻译',url:'https://dictionary.cambridge.org',cat:'translate',icon:'📖',color:'#e17055',alias:'jqcd'},
+  {name:'有道翻译',desc:'网易有道在线翻译，支持文本、文档与网页翻译',url:'https://fanyi.youdao.com',cat:'translate',icon:'📘',color:'#dc2626',alias:'ydfy'},
 ];
 
 const quotes = [
